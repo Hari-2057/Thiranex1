@@ -1,0 +1,16 @@
+{
+  "name": "personal-portfolio-monorepo",
+  "version": "1.0.0",
+  "description": "Root package for running full-stack personal portfolio",
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "install:frontend": "npm install --prefix frontend --legacy-peer-deps",
+    "install-all": "npm install && npm run install:backend && npm run install:frontend",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build:frontend": "npm run build --prefix frontend",
+    "start": "node backend/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
